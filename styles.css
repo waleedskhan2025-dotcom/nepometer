@@ -13,7 +13,6 @@ body {
     font-family: 'Inter', 'Segoe UI', sans-serif;
     background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
     background-size: 400% 400%;
-    animation: gradientShift 15s ease infinite;
     min-height: 100vh;
     width: 100%;
     display: flex;
@@ -39,7 +38,6 @@ body {
     background: linear-gradient(135deg, #d4af37, #f4e5c2);
     border-radius: 50%;
     opacity: 0.6;
-    animation: float 20s infinite;
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
 }
 
@@ -94,22 +92,72 @@ body {
 }
 
 h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 22px;
+    white-space: nowrap;
+}
+
+.h1-glyph {
+    display: inline-flex;
+    color: #d4af37;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
+}
+
+.h1-text {
     background: linear-gradient(135deg, #d4af37, #f4e5c2, #d4af37);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 3rem;
+    font-size: 2.6rem;
     font-weight: 800;
     letter-spacing: -1px;
-    animation: shimmer 3s linear infinite;
     text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
 }
 
 @keyframes shimmer {
     to { background-position: 200% center; }
+}
+
+/* Progress bar */
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    margin-bottom: 30px;
+    overflow: visible;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d4af37, #f4e5c2);
+    border-radius: 50px;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    transition: width 0.4s ease;
+}
+
+.progress-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.progress-tick {
+    position: absolute;
+    top: 50%;
+    width: 2px;
+    height: 10px;
+    transform: translateY(-50%);
+    background: rgba(244, 229, 194, 0.35);
+    border-radius: 2px;
 }
 
 h2 {
@@ -139,15 +187,27 @@ h2 {
     display: block;
 }
 
-#quiz-start {
+#quiz-start,
+#quiz-interstitial {
     text-align: center;
 }
 
 #quiz-start p {
-    color: rgba(244, 229, 194, 0.8);
+    color: rgba(244, 229, 194, 0.9);
     font-size: 1.2rem;
     margin-bottom: 40px;
     line-height: 1.6;
+}
+
+#quiz-interstitial {
+    padding: 30px 0;
+}
+
+#quiz-interstitial h2 {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: rgba(244, 229, 194, 0.95);
+    margin-bottom: 35px;
 }
 
 .btn {
@@ -198,6 +258,29 @@ h2 {
     transform: none;
 }
 
+.btn:focus-visible {
+    outline: 3px solid #f4e5c2;
+    outline-offset: 3px;
+}
+
+/* Secondary (outline) button — Back / Retake */
+.btn-secondary {
+    background: transparent;
+    color: #f4e5c2;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    box-shadow: none;
+    padding: 16px 35px;
+}
+
+.btn-secondary::before {
+    background: rgba(212, 175, 55, 0.15);
+}
+
+.btn-secondary:hover {
+    background: rgba(212, 175, 55, 0.12);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+}
+
 #question-text {
     min-height: 80px;
     margin-bottom: 35px;
@@ -224,6 +307,33 @@ h2 {
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.answer-letter {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.18);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #f4e5c2;
+}
+
+.answer-text {
+    flex: 1;
+}
+
+.answer-btn:focus-visible {
+    outline: 3px solid #f4e5c2;
+    outline-offset: 2px;
 }
 
 .answer-btn::before {
@@ -254,6 +364,15 @@ h2 {
     border-color: #d4af37;
     box-shadow: 0 5px 25px rgba(212, 175, 55, 0.4);
     transform: scale(1.02);
+    /* Left gold accent bar — selection cue independent of the glow (colorblind-safe) */
+    border-left-width: 6px;
+    padding-left: 21px;
+}
+
+.answer-btn.selected .answer-letter {
+    background: #d4af37;
+    color: #1a1a2e;
+    border-color: #d4af37;
 }
 
 .quiz-controls {
@@ -264,9 +383,12 @@ h2 {
 }
 
 #question-counter {
-    color: rgba(244, 229, 194, 0.7);
-    font-size: 1rem;
+    color: rgba(244, 229, 194, 0.88);
+    font-size: 0.95rem;
     font-weight: 500;
+    text-align: center;
+    flex: 1;
+    padding: 0 12px;
 }
 
 #quiz-results {
@@ -315,6 +437,112 @@ h2 {
     font-size: 1.1rem;
     color: rgba(244, 229, 194, 0.9);
     line-height: 1.6;
+}
+
+/* Results: per-category breakdown bars */
+.category-breakdown {
+    display: grid;
+    gap: 18px;
+    margin: 30px 0 10px;
+    text-align: left;
+}
+
+.breakdown-row {
+    width: 100%;
+}
+
+.breakdown-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.breakdown-label {
+    color: #f4e5c2;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.breakdown-pct {
+    color: #d4af37;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.breakdown-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.breakdown-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d4af37, #f4e5c2);
+    border-radius: 50px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.breakdown-caption {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: rgba(244, 229, 194, 0.85);
+    line-height: 1.4;
+}
+
+/* Tier-floor transparency note */
+.tier-floor-note {
+    display: none;
+    margin: 20px auto 0;
+    max-width: 540px;
+    padding: 14px 18px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 12px;
+    color: rgba(244, 229, 194, 0.9);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.tier-floor-note.active {
+    display: block;
+}
+
+/* Results actions */
+.results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+/* Copied-state toast */
+.share-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #d4af37, #f4e5c2);
+    color: #1a1a2e;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 2000;
+}
+
+.share-toast.active {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* Thermostat Meter */
@@ -386,7 +614,6 @@ h2 {
     border: 3px solid rgba(212, 175, 55, 0.5);
     box-shadow: 0 5px 20px rgba(209, 213, 219, 0.5),
                 inset 0 -5px 10px rgba(0, 0, 0, 0.3);
-    animation: pulse 2s ease-in-out infinite;
 }
 
 @keyframes pulse {
@@ -524,11 +751,29 @@ h2 {
     }
 
     h1 {
-        font-size: 2.2rem;
+        white-space: normal;
+        padding: 0 4px;
+    }
+
+    .h1-text {
+        font-size: 1.55rem;
+    }
+
+    .h1-glyph svg {
+        width: 30px;
+        height: 30px;
     }
 
     h2 {
         font-size: 1.4rem;
+    }
+
+    .results-actions {
+        flex-direction: column;
+    }
+
+    .results-actions .btn {
+        width: 100%;
     }
 
     .btn {
@@ -542,5 +787,25 @@ h2 {
 
     .score-ranking {
         font-size: 1.6rem;
+    }
+}
+
+/* Motion-gated animations: only run when the user hasn't asked to reduce motion.
+   (gradient shift, h1 shimmer, particle float, thermometer bulb pulse) */
+@media (prefers-reduced-motion: no-preference) {
+    body {
+        animation: gradientShift 15s ease infinite;
+    }
+
+    .h1-text {
+        animation: shimmer 6s linear infinite;
+    }
+
+    .particle {
+        animation: float 20s infinite;
+    }
+
+    .thermostat-bulb {
+        animation: pulse 2s ease-in-out infinite;
     }
 }

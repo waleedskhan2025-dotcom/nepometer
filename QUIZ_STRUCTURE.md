@@ -1,93 +1,115 @@
-# Quiz Question Organization
+# Quiz Structure — The Headstart Index
 
-## 📊 Logical Flow Structure
+The quiz is organized into **four sections** that trace a person's trajectory
+from the circumstances they were born into, through education and career launch,
+up to concentrated family wealth — with a separate section for the sociocultural
+headwinds that run alongside all of it.
 
-The quiz questions have been reorganized into a chronological and thematic narrative that follows a person's journey from childhood to professional life.
+Each question carries a `category` field; the results screen renders a subscore
+bar per category so the weighting is transparent to the user.
 
-### Section 1: Early Life & Foundation (Questions 1-3)
-**Setting the baseline of privilege**
-1. Neighborhood quality (schools, environment, food access)
-2. Family financial situation growing up
-3. Parents' education level
+## Weighting philosophy
 
-*Why this order?* These questions establish the foundation of privilege before any personal choices were made.
+Economic/class factors dominate, by maintainer intent. Of **373** total points:
 
-### Section 2: Education Journey (Questions 4-5)
-**Educational opportunities and access**
+| Section | Category | Points | Share |
+|---|---|---|---|
+| A — Foundation | `foundation` | 58 | |
+| B — Education & Launch | `launch` | 94 | |
+| C — The Big Leagues | `wealth` (Exodia) | 150 | |
+| D — Headwinds | `headwinds` | 71 | |
+| **Total** | | **373** | |
+
+- **Economic** (Foundation + Launch + Big Leagues) = 302/373 ≈ **81%**.
+- Excluding the Big Leagues tail, the everyday split is 152 economic vs 71
+  sociocultural ≈ **68/32**.
+- The Headwinds section deliberately sits *below* the economic factors. Its
+  questions consolidate what were 20 separate sociocultural questions into 8,
+  with weights cut roughly in half relative to economic questions.
+
+**Sanity check:** maxing every answer *except* the Big Leagues block yields
+223/373 = **60%** — the bottom of Silver Spoon. Extreme tiers are reserved for
+extreme inherited wealth, with no `TARGET_SCORE` normalization hack.
+
+> Note: the section line-items sum to 373 after four top-option weights were
+> nudged up from the design draft (B4, D2, D4, D5) so the per-question weights
+> match these stated section subtotals. Only highest-privilege options changed.
+
+## Section A — Foundation (6 questions, 58 pts)
+
+The economic ground you started on, before any choices were yours.
+
+1. Family financial situation growing up
+2. Childhood neighborhood quality (schools, pollution/crime, food access)
+3. Parents' highest education level
 4. Type of high school attended
-5. How college was paid for
+5. Paid childhood enrichment (tutors, test prep, lessons, camps)
+6. Reverse flow — whether the family relied on financial help *from* you
 
-*Why this order?* Natural progression from K-12 to higher education, showing compounding advantages.
+## Section B — Education & Launch (9 questions, 94 pts)
 
-### Section 3: College Experience (Questions 6-7)
-**Leveraging privilege during education**
-6. Unpaid internships (financial ability to work without pay)
-7. Gap year or extensive travel
+School, the first job, and who opened which doors.
 
-*Why this order?* Shows how financial support enables career-building opportunities that require no immediate income.
+1. How college was paid for
+2. Student debt carried
+3. Ability to take unpaid internships
+4. Gap year / extended travel
+5. Living situation right after school
+6. How the first real job/internship was landed
+7. Family connections' help since
+8. Composition of today's professional network
+9. Family money toward major adult purchases (home, car, wedding, grad school)
 
-### Section 4: Career Launch (Questions 8-11)
-**Entering the professional world**
-8. Living situation after college
-9. How first job/internship was obtained
-10. Family connections in career
-11. Professional network development
+## Section C — The Big Leagues (6 questions, 150 pts, all Exodia)
 
-*Why this order?* Transitions from post-graduation support to career entry mechanisms, showing how connections compound early advantages.
+Concentrated family wealth and power — where the thermometer earns its keep.
+Each question is flagged `isExodia: true`; answering at the max option is a
+"nuclear" answer that triggers a tier floor (see README).
 
-### Section 5: Identity & Cultural Factors (Questions 12-15)
-**Intersectionality and additional barriers/advantages**
-12. Code-switching requirements
-13. Name as barrier or advantage
-14. Individual vs. representative perception
-15. Cultural background perception (sophisticated vs. exotic)
+1. Trust fund / inheritance / accessible family wealth
+2. Family-owned or -controlled business
+3. Public-figure family member
+4. Roles or ownership stakes offered via family
+5. Number of properties the family owns
+6. What happens if your income vanishes tomorrow
 
-*Why this order?* Examines how racial/ethnic identity intersects with class privilege, adding nuance to the overall assessment.
+## Section D — Headwinds (8 questions, 71 pts)
 
-### Section 6: Gender, Sexuality & Identity (Questions 16-22)
-**Gender identity, sexual orientation, and systemic protections**
-16. Gender identity and legal documentation alignment
-17. Comfort discussing personal life/partner at work
-18. Sexual orientation's impact on career
-19. Family reception of sexual orientation/gender identity
-20. Personal safety considerations based on gender/sexuality
-21. Healthcare access (reproductive/gender-affirming care)
-22. Legal protections or targeting based on identity
+The things you had to push against, not lean on. Highest score = absence of the
+barrier, framed as "this was never something you had to think about."
 
-*Why this order?* Explores how gender and sexuality intersect with other privileges, examining both institutional barriers and personal safety concerns. These questions round out the intersectional analysis by including often-overlooked dimensions of systemic advantage and disadvantage.
+1. Disability / chronic illness / mental health impact *(merges old health Qs)*
+2. Healthcare & mental-health-care accessibility
+3. Citizenship / immigration status
+4. Native language vs. dominant professional language
+5. Major caregiving responsibilities
+6. Criminal-justice-system contact (self/family)
+7. Identity labor in professional spaces *(merges old code-switching/name/representation Qs)*
+8. Gender identity / sexual orientation impact *(merges old gender & sexuality Qs)*
 
----
-
-## 🎯 Benefits of This Structure
-
-**1. Natural Narrative Flow**
-- Follows chronological life journey
-- Each section builds on previous context
-- Makes the quiz feel like telling your story
-
-**2. Better User Experience**
-- Less jarring topic switches
-- Related questions grouped together
-- Easier to remember and reflect on answers
-
-**3. More Meaningful Results**
-- Shows how advantages compound over time
-- Reveals intersectionality (class + race/ethnicity)
-- Helps users understand their privilege holistically
-
-**4. Educational Value**
-- Implicit teaching about systemic privilege
-- Shows how early advantages enable later ones
-- Highlights multiple dimensions of privilege
-
----
-
-## 📈 Question Flow Map
+## Flow & UX
 
 ```
-Childhood → Education → College → Career → Race/Ethnicity → Gender/Sexuality
-   ↓           ↓          ↓         ↓            ↓                ↓
-Foundation  Access    Leverage  Launch   Cultural Identity  Gender/Sexual Identity
+Start → [Interstitial → Section A] → [Interstitial → Section B]
+      → [Interstitial → Section C] → [Interstitial → Section D] → Results
 ```
 
-This structure ensures the quiz comprehensively examines multiple dimensions of privilege and their intersections!
+- A progress bar with four section tick marks fills as you advance; the counter
+  reads e.g. "Question 7 of 29 · Education & Launch".
+- A one-line interstitial introduces each section.
+- A **Back** button lets you revise answers (the prior answer's score is
+  subtracted and its highlight restored).
+- The thermometer (desktop) / badge (mobile) shows the live Headstart Score,
+  including any active tier floor.
+- Results show the headline score (animated count-up), a four-bar category
+  breakdown, a tier-floor note when applicable, and a "Copy my result" share
+  button.
+
+## Why this structure
+
+- **Chronological narrative** — birth circumstances → education → career → the
+  concentrated-wealth tail, with headwinds acknowledged separately.
+- **Legible weighting** — the category breakdown shows users *why* they landed
+  where they did, rather than a single opaque number.
+- **Honest framing** — neutral question stems; the wry tone lives only in the
+  answer options and results, so people answer honestly without feeling judged.
