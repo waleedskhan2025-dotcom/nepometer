@@ -1,121 +1,140 @@
-# Nepo Baby Calculator
+# The Headstart Index
 
-An interactive web quiz that helps users assess how much privilege and family connections have shaped their journey in life and career.
+> How much of a head start did life give you?
+
+An interactive web quiz that measures **relative privilege** — the structural
+head start you began with, before any of your own choices. Nepotism is one
+component; so are childhood economics, education, family wealth, and the
+sociocultural headwinds some people push against while others never have to.
 
 https://waleedskhan2025-dotcom.github.io/nepometer/
 
-## Description
+> The repo/URL stays `nepometer`; only the user-facing branding is "The Headstart Index."
 
-The Nepo Baby Calculator is a fun, thought-provoking quiz that evaluates various aspects of privilege including:
-- Educational background and opportunities
-- Family financial situation and neighborhood quality
-- Career connections and networking
-- Access to unpaid internships and gap years
-- Support for housing and living expenses
-- Identity and cultural factors (code-switching, representation)
-- Gender, sexuality, and identity considerations
-- **Ultimate Privilege Indicators** (trust funds, family businesses, celebrity connections, board seats, property portfolios, and financial safety nets)
+## What it measures
 
-The quiz features:
-- **Dynamic scoring system** that automatically scales to 100%
-- **"Exodia Effect"** tier floor system - extreme privilege indicators guarantee minimum tier placement
-- **Visual thermometer** (desktop) showing real-time score progress
-- **Mobile score badge** with gradient color transitions
-- **Responsive design** optimized for all screen sizes
-- **28 comprehensive questions** across 7 thematic sections
+29 questions across four sections, each contributing a category subscore:
 
-Based on the responses, users receive a score and ranking from "Self-Made" to "Supreme Nepo Baby."
+- **Foundation** — childhood economics & education (58 pts)
+- **Education & Launch** — college, internships, career entry, connections (94 pts)
+- **The Big Leagues** — family wealth & power, the high-weight "Exodia" block (150 pts)
+- **Headwinds** — sociocultural barriers: identity, health, immigration, caregiving, justice (71 pts)
+
+**Max score: 373.** Economic/class factors dominate by design — about **81%**
+of total points (≈68/32 economic-vs-sociocultural once the Big Leagues tail is
+excluded). The Headwinds section is deliberately weighted below the economic
+factors, and is phrased as *absence of a barrier* ("never something you had to
+think about") rather than as an accusation.
+
+## Scoring
+
+`percentage = round(score / maxScore × 100)`, where `maxScore` is the dynamic
+sum of every question's maximum weight (**373**). There is no `TARGET_SCORE`
+fudge factor — the old version divided by 400 against a true max of 523, which
+inflated every score by ~30%.
+
+A consequence of the weighting: **maxing every non–Big Leagues answer lands you
+at exactly 60%** (223/373) — the bottom of the Silver Spoon tier. The top tiers
+are reserved for genuine inherited wealth and power, not merely a stable,
+well-supported upbringing.
+
+The results screen shows the headline percentage plus a **four-bar category
+breakdown** (Foundation / Launch / Wealth / Headwinds), so the
+economic-vs-sociocultural weighting is legible instead of hidden inside one
+opaque number.
+
+## Tiers
+
+| Score | Tier | |
+|---|---|---|
+| 80–100% | **Platinum Launchpad** 🚀 | The keys, the car, and a full tank. |
+| 60–79% | **Silver Spoon** 🥄 | Significant tailwinds; doors already unlocked. |
+| 40–59% | **Running Start** 🏃 | A real boost in key places, mixed with stretches you covered alone. |
+| 20–39% | **Modest Tailwind** 🍃 | Mostly your own engine, with some support at key moments. |
+| 0–19% | **Headwinds** 💪 | Built against the wind. |
+
+## The Big Leagues floor
+
+The six **Big Leagues** questions (internally "Exodia") carry extreme weight and
+identify the most concentrated forms of inherited advantage:
+
+1. Trust fund / inheritance (7-figure+ family wealth)
+2. Family business (major corporation / industry leader)
+3. Public-figure family member (national/international name)
+4. Roles or ownership stakes handed over via family
+5. Property portfolio (4+ properties)
+6. An indefinite family financial safety net
+
+Answering one of these at its **maximum** option ("nuclear") triggers a **tier
+floor**, implemented in a single flag-driven `applyTierFloor()` (the question
+carries `isExodia: true`; a nuclear answer = the max-weight option):
+
+- **1 nuclear answer** → minimum **60%** (Silver Spoon floor)
+- **2+ nuclear answers** → minimum **80%** (Platinum Launchpad floor)
+
+So a seven-figure trust fund means you **cannot** score as self-made, regardless
+of your other answers. When a floor is applied, the results screen says so.
 
 ## Getting Started
 
-The quiz can be launched via GitHub Pages at the following URL:
-https://waleedskhan2025-dotcom.github.io/nepometer/
-
-### Prerequisites
-
-No dependencies or build tools required! This is a pure HTML/CSS/JavaScript project.
-
-## Score Rankings
-
-- **80-100%**: Supreme Nepo Baby - Born with a platinum spoon
-- **60-79%**: Certified Nepo Baby - Significant advantages
-- **40-59%**: Nepo-Adjacent - Some privileges and connections
-- **20-39%**: Mostly Self-Made - Worked for most achievements
-- **0-19%**: Self-Made - Built everything from scratch
-
-## Exodia Questions
-
-The quiz includes **6 nuclear "Exodia" questions** that carry extreme weight in the scoring system. These questions identify the most extreme privilege indicators:
-
-1. **Trust Fund / Inheritance** (7-figure+ family wealth)
-2. **Family Business Empire** (major corporations or industry leaders)
-3. **Celebrity / Political Family** (national/international public figures)
-4. **Executive Positions Gifted** (C-suite or board seats through family)
-5. **Property Portfolio** (4+ properties or significant real estate holdings)
-6. **Financial Safety Net** (indefinite family support with no concerns)
-
-### Tier Floor System
-
-The Exodia Effect implements a **tier floor guarantee**:
-
-- **1 nuclear answer** = Minimum 60% score (Certified Nepo Baby tier floor)
-- **2+ nuclear answers** = Minimum 80% score (Supreme Nepo Baby tier floor)
-
-This means if you have a 7-figure trust fund, you **cannot** score below Certified Nepo Baby, regardless of other answers. The system recognizes that certain privilege indicators are so extreme they categorically define your nepotism level.
+Pure HTML/CSS/JavaScript — no dependencies or build step. Open `index.html`, or
+visit the GitHub Pages URL above. To run locally, serve the folder with any
+static server (e.g. `python -m http.server`) so the `<script src>` files load.
 
 ## Project Structure
 
 ```
 nepometer/
-├── index.html           # Main HTML with inline JavaScript (quiz logic)
-├── styles.css           # All styling, animations, and responsive design
-├── README.md            # Project documentation
-├── QUIZ_STRUCTURE.md    # Quiz organization and question breakdown
-├── DEPLOYMENT.md        # Deployment instructions
-└── .github/workflows/   # CI/CD automation
-    ├── deploy.yml       # Auto-deploy to GitHub Pages
-    └── pr-checks.yml    # Pull request validation
+├── index.html           # Markup, meta tags, SVG glyph
+├── app.js               # Quiz logic: flow, scoring, tier floor, results
+├── questions.js         # The 29-question data set (schema + weights + categories)
+├── styles.css           # Styling, animations, responsive + reduced-motion
+├── assets/
+│   ├── favicon.svg       # Gold gauge glyph on navy
+│   └── og-image.svg      # 1200×630 social share image
+├── README.md
+├── QUIZ_STRUCTURE.md     # Section structure & weighting philosophy
+├── DEPLOYMENT.md
+└── .github/workflows/    # Auto-deploy + PR checks
 ```
+
+## Question schema
+
+Each question in `questions.js`:
+
+```js
+{
+  question: "…",
+  answers: ["…", "…", "…", "…"],
+  weights: [0, 4, 9, 14],
+  category: "foundation" | "launch" | "wealth" | "headwinds",
+  isExodia: true            // present only on the Big Leagues block
+}
+```
+
+Exodia behavior and category subscores are derived from these fields — there are
+no hardcoded question-index arrays.
+
+## Accessibility & UX
+
+- Keyboard navigation: number keys **1–4** select answers, **Enter** advances,
+  **←** goes back; gold `:focus-visible` outlines throughout.
+- Selected answers show a left accent bar in addition to the glow (colorblind-safe).
+- Honors `prefers-reduced-motion`; particle count is reduced on small viewports.
+- A **Back** button restores your previous answer; a progress bar with section
+  ticks and per-section interstitials segment the run.
 
 ## Technologies Used
 
-- **HTML5** - Semantic structure with inline JavaScript
-- **CSS3** - Advanced animations, gradients, glassmorphism, responsive design
-- **Vanilla JavaScript (ES6+)** - Dynamic quiz logic, color interpolation, real-time scoring
-
-## Deployment
-
-This project is configured with GitHub Actions for automatic deployment to GitHub Pages.
-
-### CI/CD Pipeline
-
-The project includes two automated workflows:
-
-**Deploy Workflow** (`.github/workflows/deploy.yml`):
-- ✅ Runs on every push to main/master
-- ✅ Validates HTML and JavaScript
-- ✅ Automatically deploys to GitHub Pages
-- ✅ Provides deployment URL
-
-**PR Checks** (`.github/workflows/pr-checks.yml`):
-- ✅ Runs on pull requests
-- ✅ Validates code quality
-- ✅ Checks file structure
-- ✅ Warns about console.log statements
-
-
-## Contributing
-
-Contributions are welcome! Feel free to:
-- Add new questions
-- Improve the scoring algorithm
-- Enhance the UI/UX
-- Fix bugs or issues
+- **HTML5** — semantic structure
+- **CSS3** — animations, gradients, glassmorphism, responsive design
+- **Vanilla JavaScript (ES6+)** — quiz flow, dynamic scoring, color interpolation
 
 ## License
 
-This project is open source and available for educational and entertainment purposes.
+Open source, for educational and entertainment purposes.
 
 ## Acknowledgments
 
-Inspired by discussions around privilege, nepotism, and the role of family connections in career success.
+Inspired by discussions around privilege, relative advantage, and the role of
+family wealth and connections in life and career outcomes.
